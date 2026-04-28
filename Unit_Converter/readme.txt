@@ -1,12 +1,12 @@
--- Unit Converter --
+Unit Converter
 
-About:
+About
 Converts length (cm and inches) and weight (kg and lbs).
 
-Start:
+How to Run
 Open console, go to folder, and type:
 python converter.py
 
-Limits:
+Limits
 Only converts a few specific units
 Doesn't support temperatures
