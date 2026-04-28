@@ -1,24 +1,22 @@
 import sys
 
 def show_menu():
-    print("\n--- Unit Converter ---")
-    print("1. Centimeters to Inches")
-    print("2. Inches to Centimeters")
-    print("3. Kilograms to Pounds")
-    print("4. Pounds to Kilograms")
-    print("5. Exit Program")
+    print("\nUnit Converter")
+    print("1. cm to inches")
+    print("2. inches to cm")
+    print("3. kg to lbs")
+    print("4. lbs to kg")
+    print("5. Exit")
 
 def get_value():
-    # Loop to validate input
     while True:
         try:
-            val = float(input("Enter the value to convert: "))
+            val = float(input("Value: "))
             return val
         except ValueError:
-            print("Invalid input! Please enter a valid number.")
+            print("Invalid number")
 
 def convert_units(choice, value):
-    # Conditionals to determine the conversion formula
     if choice == '1':
         return value / 2.54
     elif choice == '2':
@@ -33,11 +31,9 @@ def convert_units(choice, value):
 def main():
     while True:
         show_menu()
-        choice = input("Enter choice (1-5): ")
+        choice = input("Choice: ")
         
         if choice == '5':
-            print("Goodbye!")
-            # Meaningful use of sys module to exit the script
             sys.exit()
             
         if choice in ['1', '2', '3', '4']:
@@ -45,15 +41,15 @@ def main():
             result = convert_units(choice, amount)
             
             if choice == '1':
-                print(f"{amount} cm is {result:.2f} inches.")
+                print(f"{amount} cm = {result:.2f} inches")
             elif choice == '2':
-                print(f"{amount} inches is {result:.2f} cm.")
+                print(f"{amount} inches = {result:.2f} cm")
             elif choice == '3':
-                print(f"{amount} kg is {result:.2f} lbs.")
+                print(f"{amount} kg = {result:.2f} lbs")
             elif choice == '4':
-                print(f"{amount} lbs is {result:.2f} kg.")
+                print(f"{amount} lbs = {result:.2f} kg")
         else:
-            print("Invalid selection. Please choose a number from the menu.")
+            print("Invalid selection")
 
 if __name__ == "__main__":
     main()
